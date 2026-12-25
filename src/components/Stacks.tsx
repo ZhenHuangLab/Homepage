@@ -68,15 +68,14 @@ export default () => {
 
                 <div>
                   <h3 className="text-neutral-12 text-sm">{stack.name}</h3>
-                  <div className="transition-colors duration-200 text-neutral-10 group-hover:text-neutral-11 text-xs">
+                  <div className="transition-colors duration-200 text-neutral-11 group-hover:text-neutral-12 text-xs">
                     {stack.category}
                   </div>
                 </div>
               </div>
 
-              <IconButton as="a" role="button" href={stack.url} className="group/icon" target="_blank" aria-label="Open">
+              <IconButton as="a" href={stack.url} className="group/icon" target="_blank" aria-label={`Open ${stack.name}`}>
                 <Lucide.IconExternalLink
-                  aria-label="Open"
                   className="transition-colors duration-200 text-neutral-10 group-hover:text-primary-11 group-focus-visible/icon:text-primary-11"
                 />
               </IconButton>

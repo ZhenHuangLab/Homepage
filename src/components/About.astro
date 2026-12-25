@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+
+import { Button } from "./ui";
+import { Simple } from "./icons";
+import mypersonalCV from "../assets/files/CV-zhenhuang.pdf";
+import profile from "../assets/images/profile.jpg";
+---
+
+<div class="flex flex-col items-start gap-6 lg:gap-8 px-3 lg:px-6 py-4">
+  <div class="flex flex-row items-center gap-4">
+    <Image
+      src={profile}
+      alt="Portrait of Zhen Huang"
+      width={80}
+      height={80}
+      densities={[2, 3]}
+      loading="eager"
+      class="size-20 shrink-0 rounded-full"
+    />
+
+    <div class="flex flex-col items-start gap-2">
+      <p class="font-mono text-lg lg:text-xl">PhD candidate, Tsinghua Univ</p>
+      <h1 class="font-medium text-2xl lg:text-3xl">
+        <span class="gradient-text">黄振</span> Zhen Huang
+      </h1>
+    </div>
+  </div>
+
+  <div class="font-mono">
+    I am a PhD candidate from Tsinghua University, China. My research focuses on cryo-EM/ET, especially its computational side. I am interested in exploring the interdisciplinary interface between physics, chemistry, biology, and computer science, and I strive to learn and conduct research at this intersection.
+  </div>
+
+  <div class="flex self-stretch justify-end">
+    <Button as="a" href={mypersonalCV} target="_blank">
+      <Simple.IconCV />
+      CV / Résumé
+    </Button>
+  </div>
+</div>

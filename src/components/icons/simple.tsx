@@ -10,7 +10,7 @@ const Base = forwardRef<SVGSVGElement, BaseProps>(({ d, size = 16, width = size,
     {...props}
     width={width}
     height={height}
-    role="img"
+    aria-hidden="true"
     viewBox="0 0 24 24"
     xmlns="http://www.w3.org/2000/svg"
   >
@@ -71,7 +71,7 @@ export const IconXiaohongshu = forwardRef<SVGSVGElement, IconProps>(({ size = 16
     {...props}
     width={width}
     height={height}
-    role="img"
+    aria-hidden="true"
     viewBox="0 0 1614 1024"
     xmlns="http://www.w3.org/2000/svg"
   >
@@ -130,7 +130,7 @@ export const IconLinuxDo = forwardRef<SVGSVGElement, IconProps>(({ size = 16, wi
     {...props}
     width={width}
     height={height}
-    role="img"
+    aria-hidden="true"
     viewBox="0 0 200 200"
   >
     <defs>

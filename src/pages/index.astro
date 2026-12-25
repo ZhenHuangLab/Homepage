@@ -3,7 +3,7 @@ import MainLayout from "~/layouts/MainLayout.astro";
 
 import { Separator } from "~/components/ui";
 import Starbg from "~/components/starbg.astro";
-import About from "~/components/About.tsx";
+import About from "~/components/About.astro";
 import Projects from "~/components/Projects.tsx";
 import Stacks from "~/components/Stacks.tsx";
 import Socials from "~/components/Socials.tsx";
@@ -13,19 +13,19 @@ import DevelopedBy from "~/components/DevelopedBy.tsx";
 <MainLayout>
   <main class="container p-3 mx-auto max-w-screen-sm min-h-dvh">
     <Starbg />
-    <About client:idle />
+    <About />
 
     <Separator className="my-8" />
     
-    <Stacks client:idle />
+    <Stacks />
 
     <div class="h-10"></div>
 
-    <Projects client:idle />
+    <Projects />
 
     <div class="h-10"></div>
 
-    <Socials client:idle />
+    <Socials />
 
     <Separator className="my-8" />
 

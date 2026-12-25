@@ -71,6 +71,10 @@
     invariant(container, "container should not be null");
     const resizeObserver = new ResizeObserver(setup);
     resizeObserver.observe(container);
+
+    // 系统开启“减少动态效果”时，只画一帧静止的星空
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotion.addEventListener("change", requestFrame);
   
     function setup() {
       invariant(ctx, "canvas context should not be null");
@@ -87,8 +91,7 @@
         return;
       }
 
-      rafId > 0 && cancelAnimationFrame(rafId);
-
+      const { clientWidth: previousWidth, clientHeight: previousHeight } = canvas;
       resizeCanvas(width, height, dpr);
 
       // 只在首次随机撒星；之后 resize 保留现有星星，越界的会在 update() 中自动回收
@@ -100,11 +103,26 @@
           warmUp(star, width, height);
         }
         initialized = true;
+      } else if (reducedMotion.matches) {
+        // 静止的星星不会自己飞进新露出的区域，按尺寸比例挪动，让它们铺满新画面
+        stretchStars(width / previousWidth, height / previousHeight);
       }
 
       ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
       ctx.strokeStyle = "white";
+      requestFrame();
+    }
+
+    function requestFrame() {
+      cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(frame);
+    }
+
+    function stretchStars(scaleX: number, scaleY: number) {
+      for (const star of stars) {
+        star.x *= scaleX;
+        star.y *= scaleY;
+      }
     }
   
     // 改变 canvas 尺寸会清空画面，所以先存下当前画面，再按中心对齐画回去，
@@ -145,6 +163,14 @@
     function frame() {
       invariant(ctx, "canvas context should not be null");
       const { clientWidth: width, clientHeight: height } = container;
+
+      // 静止画面每次都从纯黑画布画起，不留下之前的星星
+      if (reducedMotion.matches) {
+        ctx.save();
+        ctx.fillStyle = "black";
+        ctx.fillRect(-width / 2, -height / 2, width, height);
+        ctx.restore();
+      }
   
       for (const star of stars) {
         star.update(width, height, SPEED);
@@ -152,6 +178,9 @@
       }
   
       ctx.fillRect(-width / 2, -height / 2, width, height);
-      rafId = requestAnimationFrame(frame);
+
+      if (!reducedMotion.matches) {
+        requestFrame();
+      }
     }
   </script>
