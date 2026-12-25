@@ -1,13 +1,7 @@
 import LinkCard from "./LinkCard.tsx";
 import { Simple } from "./icons";
 
-const stacks = [
-  {
-    name: "Homepage",
-    category: "This page!",
-    icon: Simple.IconHomepage,
-    url: "https://zhenhuang.top",
-  },
+const sites = [
   {
     name: "Blog",
     category: "Personal Blog",
@@ -32,22 +26,16 @@ const stacks = [
     icon: Simple.IconNotion,
     url: "https://notion.zhenhuang.top",
   },
-  {
-    name: "Uptime Status",
-    category: "Website Uptime Status page",
-    icon: Simple.IconStatus,
-    url: "https://status.zhenhuang.top",
-  },
 ];
 
 export default () => {
   return (
     <div>
-      <h2 className="font-medium text-xl mb-3">Stacks</h2>
+      <h2 className="font-medium text-xl mb-3">Sites</h2>
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-1">
-        {stacks.map((stack) => (
-          <li key={stack.name}>
-            <LinkCard title={stack.name} description={stack.category} icon={stack.icon} url={stack.url} />
+        {sites.map((site) => (
+          <li key={site.name}>
+            <LinkCard title={site.name} description={site.category} icon={site.icon} url={site.url} />
           </li>
         ))}
       </ul>

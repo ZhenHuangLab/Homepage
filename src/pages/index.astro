@@ -6,9 +6,9 @@ import ProfileMeta from "~/components/ProfileMeta.astro";
 import Starbg from "~/components/starbg.astro";
 import About from "~/components/About.astro";
 import Projects from "~/components/Projects.tsx";
-import Stacks from "~/components/Stacks.tsx";
+import Sites from "~/components/Sites.tsx";
 import Socials from "~/components/Socials.tsx";
-import DevelopedBy from "~/components/DevelopedBy.tsx";
+import Footer from "~/components/Footer.astro";
 
 const title = "Zhen Huang (黄振) | PhD Candidate, Tsinghua University";
 ---
@@ -21,7 +21,7 @@ const title = "Zhen Huang (黄振) | PhD Candidate, Tsinghua University";
 
     <Separator className="my-8" />
     
-    <Stacks />
+    <Sites />
 
     <div class="h-10"></div>
 
@@ -33,7 +33,7 @@ const title = "Zhen Huang (黄振) | PhD Candidate, Tsinghua University";
 
     <Separator className="my-8" />
 
-    <DevelopedBy />
+    <Footer />
   </main>
 </MainLayout>
 

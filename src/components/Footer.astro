@@ -1,0 +1,24 @@
+---
+const linkClass =
+  "inline-block transition duration-300 hover:-translate-y-px outline-none hover:text-primary-10 focus-visible:text-primary-10";
+---
+
+<footer class="flex flex-col items-center gap-1 sm:flex-row sm:justify-between mb-8 font-mono text-neutral-11 text-xs">
+  <p>
+    &copy; <span id="current-year">{new Date().getFullYear()}</span> Zhen Huang ·
+    <a href="https://status.zhenhuang.top" target="_blank" class={linkClass}>Status</a>
+  </p>
+  <p>
+    Built with <a href="https://astro.build/" target="_blank" class={linkClass}>Astro</a> &
+    <a href="https://astro.build/themes/details/astrolinkt/" target="_blank" class={linkClass}>astrolinkt</a>
+  </p>
+</footer>
+
+<script>
+  import invariant from "tiny-invariant";
+
+  // 构建时写入的年份在跨年后会过期，打开页面时换成当前年份
+  const currentYear = document.querySelector("#current-year");
+  invariant(currentYear, "current year should not be null");
+  currentYear.textContent = String(new Date().getFullYear());
+</script>

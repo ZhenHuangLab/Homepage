@@ -13,4 +13,7 @@ export default defineConfig({
     react(),
   ],
   site: 'https://zhenhuang.top',
+  build: {
+    inlineStylesheets: "always",
+  },
 });
