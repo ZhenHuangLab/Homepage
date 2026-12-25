@@ -53,7 +53,7 @@ export default () => {
                 className={cn(
                   "group",
                   "flex items-center justify-center w-16 h-16 lg:w-20 lg:h-20",
-                  "bg-neutral-2 hover:bg-neutral-3",
+                  "transition-colors duration-200 bg-neutral-2 hover:bg-neutral-3",
                   "outline-none border border-neutral-4 hover:border-primary-10 rounded-3xl",
                   "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-7 focus-visible:ring-offset-neutral-1"
                 )}
@@ -62,7 +62,7 @@ export default () => {
               >
                 <social.icon
                   className={cn(
-                    "transition text-neutral-10 group-hover:text-neutral-11 group-hover:scale-110 group-focus-visible:text-neutral-11 group-focus-visible:scale-110",
+                    "transition duration-200 text-neutral-10 group-hover:text-neutral-11 group-hover:scale-110 group-focus-visible:text-neutral-11 group-focus-visible:scale-110",
                     social.iconClassName ?? "size-1/3"
                   )}
                 />

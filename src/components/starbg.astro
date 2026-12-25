@@ -7,6 +7,8 @@
   
     const COUNT = 800;
     const SPEED = 0.1;
+    // 单颗星平均寿命约 260 帧，取 4 倍以上，足以让星空进入稳定状态
+    const MAX_WARMUP_FRAMES = 1200;
   
     class Star {
       x: number;
@@ -60,7 +62,10 @@
       "#starfield-canvas",
     ) as HTMLCanvasElement;
     invariant(canvas, "canvas should not be null");
-    const ctx = canvas.getContext("2d");
+    // 画布不透明，页面底层的格子背景不会从星空里透出来
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const snapshot = document.createElement("canvas");
+    const snapshotCtx = snapshot.getContext("2d");
   
     const container = document.querySelector("#starfield") as HTMLElement;
     invariant(container, "container should not be null");
@@ -73,7 +78,7 @@
       const { clientWidth: width, clientHeight: height } = container;
       const dpr = window.devicePixelRatio || 1;
 
-      // 尺寸没变时（如移动端地址栏抖动触发的回调）直接跳过，避免画布被清空重来
+      // 尺寸没变时（如移动端地址栏抖动触发的回调）直接跳过，省去不必要的重设
       if (
         initialized &&
         canvas.width === width * dpr &&
@@ -84,11 +89,7 @@
 
       rafId > 0 && cancelAnimationFrame(rafId);
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.scale(dpr, dpr);
+      resizeCanvas(width, height, dpr);
 
       // 只在首次随机撒星；之后 resize 保留现有星星，越界的会在 update() 中自动回收
       if (!initialized) {
@@ -96,14 +97,49 @@
           star.x = Math.random() * width - width / 2;
           star.y = Math.random() * height - height / 2;
           star.z = 0;
+          warmUp(star, width, height);
         }
         initialized = true;
       }
 
-      ctx.translate(width / 2, height / 2);
       ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
       ctx.strokeStyle = "white";
       rafId = requestAnimationFrame(frame);
+    }
+  
+    // 改变 canvas 尺寸会清空画面，所以先存下当前画面，再按中心对齐画回去，
+    // 否则拉伸窗口时星空会闪烁
+    function resizeCanvas(width: number, height: number, dpr: number) {
+      invariant(ctx, "canvas context should not be null");
+      invariant(snapshotCtx, "snapshot context should not be null");
+
+      const { clientWidth: previousWidth, clientHeight: previousHeight } = canvas;
+      snapshot.width = canvas.width;
+      snapshot.height = canvas.height;
+      snapshotCtx.drawImage(canvas, 0, 0);
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.scale(dpr, dpr);
+      ctx.translate(width / 2, height / 2);
+      ctx.drawImage(
+        snapshot,
+        -previousWidth / 2,
+        -previousHeight / 2,
+        previousWidth,
+        previousHeight,
+      );
+    }
+  
+    // 新生的星 z = 0，线宽和速度都接近 0，要几秒后才看得见。
+    // 先让每颗星走过随机的帧数，打开页面时就能看到大小、快慢各异的星空
+    function warmUp(star: Star, width: number, height: number) {
+      const frames = Math.random() * MAX_WARMUP_FRAMES;
+      for (let i = 0; i < frames; i++) {
+        star.update(width, height, SPEED);
+      }
     }
   
     function frame() {

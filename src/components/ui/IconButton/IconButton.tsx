@@ -3,7 +3,12 @@ import { klassed } from "./../utils.ts";
 export const IconButton = klassed(
   "button",
   {
-    base: ["inline-flex items-center justify-center gap-2 outline-none", "border", "focus-visible:ring-2 focus-visible:ring-offset-2"],
+    base: [
+      "inline-flex items-center justify-center gap-2 outline-none",
+      "border",
+      "transition-colors duration-200",
+      "focus-visible:ring-2 focus-visible:ring-offset-2",
+    ],
     variants: {
       color: {
         neutral: [
