@@ -42,7 +42,7 @@ export default () => {
               key={project.title}
               className={cn(
                 "group",
-                "flex items-center justify-between px-4 py-3",
+                "flex items-center justify-between gap-3 px-4 py-3",
                 "transition-colors duration-200 bg-neutral-2 hover:bg-neutral-3",
                 "outline-none border border-neutral-4 hover:border-primary-10 rounded-3xl",
                 "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-7 focus-visible:ring-offset-neutral-1"

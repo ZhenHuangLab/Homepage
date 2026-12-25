@@ -45,14 +45,14 @@ export default () => {
   return (
     <div>
       <h2 className="font-medium text-xl mb-3">Stacks</h2>
-      <ul className="grid grid-cols-2 gap-3 p-1">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-1">
         {stacks.map((stack) => {
           return (
             <li
               key={stack.name}
               className={cn(
                 "group",
-                "flex items-center justify-between px-4 py-3",
+                "flex items-center justify-between gap-3 px-4 py-3",
                 "transition-colors duration-200 bg-neutral-2 hover:bg-neutral-3",
                 "outline-none border border-neutral-4 hover:border-primary-10 rounded-3xl",
                 "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-7 focus-visible:ring-offset-neutral-1"
