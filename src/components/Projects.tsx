@@ -1,6 +1,4 @@
-import { IconButton } from "./ui";
-import { cn } from "./ui/utils.ts";
-import { Lucide } from "./icons";
+import LinkCard from "./LinkCard.tsx";
 import { Simple } from "./icons";
 import mypresentation_brats_2023 from "../assets/files/BraTS-Based-on-U-net-CV-Project-ICL-Winter-School-2023-zhenhuang-presentation.pdf";
 
@@ -36,42 +34,11 @@ export default () => {
     <div>
       <h2 className="font-medium text-xl mb-3">Selected Works</h2>
       <ul className="grid grid-cols-1 gap-3 p-1">
-        {projects.map((project) => {
-          return (
-            <li
-              key={project.title}
-              className={cn(
-                "group",
-                "flex items-center justify-between gap-3 px-4 py-3",
-                "transition-colors duration-200 bg-neutral-2 hover:bg-neutral-3",
-                "outline-none border border-neutral-4 hover:border-primary-10 rounded-3xl",
-                "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-7 focus-visible:ring-offset-neutral-1"
-              )}
-            >
-              <div className="flex flex-row items-stretch gap-5 pl-2">
-                <div className="flex items-center justify-center">
-                  <project.icon
-                    size={24}
-                    className="transition duration-200 text-neutral-10 group-hover:text-neutral-11 group-hover:scale-110"
-                  />
-                </div>
-
-                <div>
-                  <h3 className="text-neutral-12 text-sm">{project.title}</h3>
-                  <div className="transition-colors duration-200 text-neutral-11 group-hover:text-neutral-12 text-xs">
-                    {project.description}
-                  </div>
-                </div>
-              </div>
-
-              <IconButton as="a" href={project.url} className="group/icon" target="_blank" aria-label={`Open ${project.title}`}>
-                <Lucide.IconExternalLink
-                  className="transition-colors duration-200 text-neutral-10 group-hover:text-primary-11 group-focus-visible/icon:text-primary-11"
-                />
-              </IconButton>
-            </li>
-          );
-        })}
+        {projects.map((project) => (
+          <li key={project.title}>
+            <LinkCard title={project.title} description={project.description} icon={project.icon} url={project.url} />
+          </li>
+        ))}
       </ul>
     </div>
   );
