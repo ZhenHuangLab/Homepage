@@ -2,15 +2,19 @@
 import MainLayout from "~/layouts/MainLayout.astro";
 
 import { Separator } from "~/components/ui";
+import ProfileMeta from "~/components/ProfileMeta.astro";
 import Starbg from "~/components/starbg.astro";
 import About from "~/components/About.astro";
 import Projects from "~/components/Projects.tsx";
 import Stacks from "~/components/Stacks.tsx";
 import Socials from "~/components/Socials.tsx";
 import DevelopedBy from "~/components/DevelopedBy.tsx";
+
+const title = "Zhen Huang (黄振) | PhD Candidate, Tsinghua University";
 ---
 
-<MainLayout>
+<MainLayout {title}>
+  <ProfileMeta slot="head" {title} />
   <main class="container p-3 mx-auto max-w-screen-sm min-h-dvh">
     <Starbg />
     <About />

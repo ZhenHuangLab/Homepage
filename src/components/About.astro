@@ -1,10 +1,19 @@
 ---
 import { Image } from "astro:assets";
 
-import { Button } from "./ui";
 import { Simple } from "./icons";
 import mypersonalCV from "../assets/files/CV-zhenhuang.pdf";
 import profile from "../assets/images/profile.jpg";
+import { email, github, orcid } from "~/data/links.ts";
+
+// 按文字长度从短到长排列：展开的图标收起时，右边的图标会左移，
+// 右边的文字不短于左边，才不会从鼠标下滑走
+const links = [
+  { name: "CV", href: mypersonalCV, target: "_blank", icon: Simple.IconCV },
+  { name: "Email", href: `mailto:${email}`, icon: Simple.IconMail },
+  { name: "ORCID", href: orcid, target: "_blank", icon: Simple.IconORCID },
+  { name: "GitHub", href: github, target: "_blank", icon: Simple.IconGitHub },
+];
 ---
 
 <div class="flex flex-col items-start gap-6 lg:gap-8 px-3 lg:px-6 py-4">
@@ -20,21 +29,39 @@ import profile from "../assets/images/profile.jpg";
     />
 
     <div class="flex flex-col items-start gap-2">
-      <p class="font-mono text-lg lg:text-xl">PhD candidate, Tsinghua Univ</p>
+      <p class="font-mono text-lg lg:text-xl">PhD candidate, Tsinghua University</p>
       <h1 class="font-medium text-2xl lg:text-3xl">
         <span class="gradient-text">黄振</span> Zhen Huang
       </h1>
     </div>
   </div>
 
-  <div class="font-mono">
-    I am a PhD candidate from Tsinghua University, China. My research focuses on cryo-EM/ET, especially its computational side. I am interested in exploring the interdisciplinary interface between physics, chemistry, biology, and computer science, and I strive to learn and conduct research at this intersection.
-  </div>
+  <p class="font-mono">
+    I develop computational methods for cryo-EM and cryo-ET. My goal is to reveal interesting molecular structures <i>in situ</i>, push their resolution, and answer the scientific questions behind them. I also study meteorites and cosmochemistry, and I enjoy problems that span physics, chemistry, biology, astronomy, and computer science. Outside of research, I hope to share fun science with everyone.
+  </p>
 
-  <div class="flex self-stretch justify-end">
-    <Button as="a" href={mypersonalCV} target="_blank">
-      <Simple.IconCV />
-      CV / Résumé
-    </Button>
+  <div class="-ml-2 flex items-center gap-1">
+    {
+      links.map(({ name, icon: Icon, ...link }) => (
+        <a
+          {...link}
+          class="group flex items-center h-8 px-1.5 rounded-xl outline-none transition-colors duration-200 text-neutral-10 hover:text-neutral-12 focus-visible:text-neutral-12 focus-visible:ring-2 focus-visible:ring-neutral-8"
+        >
+          <Icon size={20} className="shrink-0" />
+          <span
+            class:list={[
+              "grid grid-cols-[0fr] opacity-0",
+              "transition-[grid-template-columns,opacity] duration-200 motion-reduce:transition-none",
+              "[@media(hover:hover)]:group-hover:grid-cols-[1fr] [@media(hover:hover)]:group-hover:opacity-100",
+              "group-focus-visible:grid-cols-[1fr] group-focus-visible:opacity-100",
+            ]}
+          >
+            <span class="overflow-hidden whitespace-nowrap">
+              <span class="pl-2 text-sm font-medium">{name}</span>
+            </span>
+          </span>
+        </a>
+      ))
+    }
   </div>
 </div>

@@ -1,0 +1,66 @@
+---
+import { getImage } from "astro:assets";
+
+import profile from "../assets/images/profile.jpg";
+import { github, orcid, socials } from "~/data/links.ts";
+
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+
+const description =
+  "Zhen Huang (黄振) is a PhD candidate at Tsinghua University working on computational methods for cryo-EM and cryo-ET, meteorite analysis, and cosmochemistry.";
+
+const absoluteUrl = (path: string) => new URL(path, Astro.site).href;
+
+const url = absoluteUrl("/");
+const portrait = await getImage({ src: profile, format: "jpg" });
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url,
+  name: title,
+  mainEntity: {
+    "@type": "Person",
+    name: "Zhen Huang",
+    alternateName: "黄振",
+    url,
+    image: absoluteUrl(portrait.src),
+    description,
+    jobTitle: "PhD candidate",
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "Tsinghua University",
+      url: "https://www.tsinghua.edu.cn/",
+    },
+    knowsAbout: [
+      "Cryo-electron microscopy",
+      "Cryo-electron tomography",
+      "Structural biology",
+      "Meteorites",
+      "Cosmochemistry",
+      "Astrophotography",
+    ],
+    sameAs: [orcid, github, ...socials.map((social) => social.href)],
+  },
+};
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="Zhen Huang" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={absoluteUrl("/og.png")} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Zhen Huang (黄振), PhD candidate, Tsinghua University" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />

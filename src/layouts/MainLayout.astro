@@ -2,14 +2,14 @@
 import HTML from "~/components/HTML.astro";
 
 type Props = {
-  title?: string;
-  description?: string;
+  title: string;
 };
 
-const { title, description } = Astro.props;
+const { title } = Astro.props;
 ---
 
-<HTML {title} {description}>
+<HTML {title}>
+  <slot name="head" slot="head" />
   <Fragment slot="body">
     <slot />
   </Fragment>

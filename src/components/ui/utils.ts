@@ -11,6 +11,5 @@ export const cn = (...classValues: ClassValue[]) => end(clsx(classValues));
 
 export const klass = createKlass({ end });
 export const reklass = createReklass({ end });
-export const klassed = poly.createKlassed(klass);
 export const reklassed = poly.createReklassed(reklass);
 export const mklassed = mono.createKlassed(klass);
